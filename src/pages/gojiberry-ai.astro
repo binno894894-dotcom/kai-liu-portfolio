@@ -1,0 +1,196 @@
+---
+const title = 'GojiberryAI 復盤：靠 Reddit 找到前 100 位客戶，為何後來停掉？';
+const description = '拆解 Romàn Czerny 的獲客方法，從故事貼文、免費資源到自助付費。附可複製的貼文範本與獲客追蹤表。';
+const canonical = new URL('/gojiberry-ai/', Astro.site);
+const assets = '/gojiberry-ai/';
+const portrait = assets + 'roman-czerny.webp';
+const tracker = assets + 'acquisition-tracker.csv';
+const storyTemplate = [
+  '我想解決＿＿＿，所以花了＿＿＿元／＿＿＿小時試＿＿＿。',
+  '我先做了＿＿＿。這是我留下的證據＿＿＿（截圖、紀錄或前後數字）。',
+  '結果是＿＿＿次到站、＿＿＿次試用、＿＿＿位付費。',
+  '如果重做一次，我會改＿＿＿。'
+].join('\n');
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}｜獨立創作者的那些事</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL(portrait, canonical).href} />
+    <meta property="og:image:alt" content="GojiberryAI 共同創辦人 Romàn Czerny 在訪談中" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <header class="site-header">
+        <a href="/" aria-label="回到 Kai Liu 首頁">KAI LIU</a>
+        <span>獨立創作者的那些事</span>
+      </header>
+
+      <article>
+        <div class="hero">
+          <div>
+            <h1>靠 Reddit 找到前 100 位客戶，為何月收 <span class="amount">25 萬美元</span>時停掉？</h1>
+            <p class="lead">Romàn Czerny 用真實故事讓讀者認識 GojiberryAI，再用免費指南讓他們親手試。等產品找到買家，他開始比較把同樣的時間放在哪個管道，能帶來更多新訂閱。</p>
+            <div class="actions">
+              <a class="button primary" href="#story-template">看貼文範本</a>
+              <a class="button" href={tracker} download="gojiberry-acquisition-tracker.csv">下載追蹤表</a>
+            </div>
+          </div>
+          <figure>
+            <img src={portrait} width="1280" height="720" alt="Romàn Czerny 戴黑色帽子接受訪問" fetchpriority="high" />
+            <figcaption>Romàn Czerny，GojiberryAI 共同創辦人。畫面取自 Starter Story 訪談。</figcaption>
+          </figure>
+        </div>
+
+        <dl class="metrics">
+          <div><dt>Reddit 獲客</dt><dd>約 100 位</dd><dd class="metric-note">創辦人回顧的第一批客戶</dd></div>
+          <div><dt>自助成交</dt><dd>約 95%</dd><dd class="metric-note">受訪時無需銷售通話的買家比例</dd></div>
+          <div><dt>停止自行發文</dt><dd>25 萬美元</dd><dd class="metric-note">轉換管道當時的訂閱月收</dd></div>
+        </dl>
+
+        <section aria-labelledby="how-it-started">
+          <h2 id="how-it-started">他怎麼從故事找到第一批客戶？</h2>
+          <p>GojiberryAI 幫 B2B 團隊從 LinkedIn 找出可能有採購需求的人，例如剛募資、正在招人，或與競品互動的公司，再依訊號展開對話。Romàn 把自己做過的獲客實驗寫成 Reddit 貼文，讓讀者看到實際花費和結果。</p>
+          <p>其中一次，他花 1,250 美元請 5 位 LinkedIn 創作者推廣，事後把花費、貼文截圖和成果寫成一篇復盤。他說這篇帶來約 16 萬次觀看、2,000 次到站，以及約 10–15 位客戶。在早期的 Starter Story 訪談裡，他把更大範圍的 Reddit 推廣合計為逾 1,100 萬次曝光和逾 4 萬次造訪。</p>
+          <p class="takeaway"><strong>可以照做的第一步</strong>　選一次真實的小實驗，寫清楚你做了什麼、花了多少，以及數字怎麼算。</p>
+        </section>
+
+        <section aria-labelledby="self-serve">
+          <h2 id="self-serve">免費資源怎麼接到自助付費？</h2>
+          <p>Romàn 在 LinkedIn 分享自己測過的 AI 工具，再把操作步驟整理成可以領取的指南。有些客戶在購買前領過 7 份資源。根據他與 Flywheel 的訪談，約 95% 的買家自行進站完成購買，約 5% 會安排通話。這是受訪時對整體獲客流程的描述。</p>
+          <ol class="steps">
+            <li><strong>貼文交代結果。</strong> 選一個讀者正在做的工作，展示你怎麼完成。</li>
+            <li><strong>資源交付一個成果。</strong> 例如一張範本、一份檢查表，或能照著跑的步驟。</li>
+            <li><strong>產品頁講清楚下一步。</strong> 讓讀者找得到價格、試用入口和實際能拿到的結果。</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="channel-change">
+          <h2 id="channel-change">他為什麼停掉起家的 Reddit？</h2>
+          <p>在 Profitable Founder 的後續訪談中，Romàn 說，訂閱月收約 25 萬美元時，團隊停止自己在 Reddit 發文推廣。他提到，推廣頻率太高引起反感，團隊也要花不少時間，才能多做幾千美元的訂閱月收。同樣的時間投在 B2B 創作者合作和創作者短片，回報更高。主持人在這次訪談開場提到，GojiberryAI 的訂閱月收後來約為 30 萬美元。</p>
+          <p class="takeaway"><strong>每週可比的數字</strong>　用「新增付費人數 ÷ 投入工時」比各管道，再一起看實際支出。把統計期間對齊，才知道多花一小時在哪裡划算。</p>
+        </section>
+
+        <section aria-labelledby="story-template">
+          <h2 id="story-template">故事貼文範本</h2>
+          <p>寫一篇自己做過的實驗。先填下面四句，再附上能公開的證據。</p>
+          <div class="template">
+            <label for="template-text">可直接複製的草稿</label>
+            <textarea id="template-text" readonly rows="5" wrap="soft">{storyTemplate}</textarea>
+            <div class="copy-row">
+              <button type="button" id="copy-template">複製範本</button>
+              <span id="copy-status" role="status"></span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="tracking-sheet">
+          <h2 id="tracking-sheet">一週獲客追蹤表</h2>
+          <p>每個管道各記一列。表內有一筆示例，正式使用時換成你的實際數字。</p>
+          <div class="table-scroll" role="region" aria-label="獲客追蹤表示例" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">管道</th><th scope="col">工時</th><th scope="col">支出</th><th scope="col">領取</th><th scope="col">試用</th><th scope="col">新增付費</th></tr></thead>
+              <tbody><tr><th scope="row">LinkedIn（示例）</th><td>3 小時</td><td>0</td><td>18</td><td>5</td><td>1</td></tr></tbody>
+            </table>
+          </div>
+          <p><a class="button primary" href={tracker} download="gojiberry-acquisition-tracker.csv">下載追蹤表 CSV</a></p>
+        </section>
+
+        <footer>
+          <h2>資料來源</h2>
+          <p>文中營收、買家比例與獲客數據來自不同時點的訪談。範本與追蹤表由「獨立創作者的那些事」整理。</p>
+          <ul>
+            <li><a href="https://www.starterstory.com/roman">Starter Story 的早期訪談與逐字稿</a></li>
+            <li><a href="https://www.flywheelos.com/directory/roman-czerny">Flywheel 的自助成交與免費資源訪談</a></li>
+            <li><a href="https://www.youtube.com/watch?v=4oi0Iks0Ats&amp;t=190s">Profitable Founder 的停止 Reddit 推廣訪談</a></li>
+            <li><a href="https://www.ycombinator.com/companies/gojiberry-ai">Y Combinator 的 GojiberryAI 公司檔案</a></li>
+          </ul>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#copy-template');
+  const template = document.querySelector<HTMLTextAreaElement>('#template-text');
+  const status = document.querySelector('#copy-status');
+
+  button?.addEventListener('click', async () => {
+    if (!template || !status) return;
+    try {
+      await navigator.clipboard.writeText(template.value);
+      status.textContent = '已複製範本。';
+    } catch {
+      template.focus();
+      template.select();
+      status.textContent = '已選取範本，可以直接複製。';
+    }
+  });
+</script>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; color: #222923; background: #f4f2e9; font: 1.0625rem/1.8 system-ui, "Noto Sans TC", sans-serif; }
+  :global(a) { color: #31532d; text-underline-offset: .23em; }
+  :global(:focus-visible) { outline: 2px solid #46743d; outline-offset: 4px; }
+  main { max-width: 69rem; margin-inline: auto; padding: 0 clamp(1.1rem, 5vw, 3rem) 4rem; }
+  .site-header { display: flex; flex-wrap: wrap; gap: .45rem .9rem; align-items: center; padding: 1.25rem 0; border-bottom: 1px solid #c7cdbd; color: #45633d; font-size: .875rem; }
+  .site-header a { font-weight: 800; letter-spacing: .1em; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 3rem); align-items: center; padding: clamp(2rem, 6vw, 4.25rem) 0 1.8rem; }
+  h1 { margin: 0; font-size: clamp(1.95rem, 4vw, 3.25rem); line-height: 1.24; letter-spacing: -.035em; text-wrap: balance; }
+  .amount { white-space: nowrap; }
+  .lead { margin: 1rem 0 1.45rem; color: #394638; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% 48%; border-radius: .8rem; border: 1px solid #c7cdbd; }
+  figcaption { margin-top: .43rem; color: #475b43; font-size: .875rem; line-height: 1.55; }
+  .actions, .copy-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  .button, button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem .93rem; border: 1px solid #637861; border-radius: .5rem; color: #31532d; background: transparent; font: inherit; font-size: .9375rem; font-weight: 650; text-decoration: none; cursor: pointer; }
+  .button:hover, button:hover { background: #e4e9da; }
+  .primary { color: #fff; border-color: #31532d; background: #31532d; }
+  .primary:hover { background: #244220; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: .4rem 0 2.75rem; background: #e4e9da; border-radius: .7rem; }
+  .metrics div { min-width: 0; padding: .95rem clamp(.65rem, 2.4vw, 1.5rem); }
+  .metrics div + div { border-left: 1px solid #c7cdbd; }
+  .metrics dt { font-size: .875rem; font-weight: 700; color: #455d40; }
+  .metrics dd { margin: .2rem 0; font-size: clamp(1.23rem, 3vw, 1.9rem); line-height: 1.3; font-weight: 790; }
+  .metrics .metric-note { margin: .25rem 0 0; color: #414e3e; font-size: .875rem; line-height: 1.45; font-weight: 400; }
+  section, footer { max-width: 48rem; margin: 0 auto; padding: 1.8rem 0 .85rem; border-top: 1px solid #c7cdbd; }
+  h2 { margin: 0 0 .8rem; font-size: clamp(1.43rem, 3.1vw, 1.9rem); line-height: 1.32; }
+  section p, footer p { margin: .7rem 0 1.05rem; }
+  .takeaway { padding: .7rem 1rem; border-left: .24rem solid #526b46; background: #e9eddf; }
+  .steps, footer ul { padding-left: 1.45em; }
+  .steps li, footer li { margin-block: .45rem; }
+  .template, .table-scroll { border: 1px solid #c7cdbd; border-radius: .65rem; background: #faf9f3; }
+  .template { padding: .95rem; }
+  .template label { display: block; margin-bottom: .45rem; font-weight: 650; }
+  textarea { display: block; width: 100%; min-height: 9.5em; margin-bottom: .65rem; padding: .65rem; border: 1px solid #b7c4b5; border-radius: .4rem; color: inherit; background: white; font: inherit; resize: vertical; }
+  #copy-status { font-size: .875rem; color: #455d40; }
+  .table-scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 31rem; font-size: .9375rem; text-align: left; }
+  th, td { padding: .5rem .7rem; }
+  thead { background: #e4e9da; }
+  footer { font-size: .9375rem; }
+  @media (max-width: 42rem) {
+    .hero { grid-template-columns: 1fr; }
+    img { aspect-ratio: 16 / 9; object-position: 60% 43%; }
+    .metrics div { padding: .7rem .6rem; }
+  }
+  @media print {
+    :global(body) { background: white; }
+    main { padding: 0; }
+    .actions, .button, button { display: none; }
+    h2 { break-after: avoid; }
+  }
+</style>
