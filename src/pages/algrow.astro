@@ -1,0 +1,130 @@
+---
+const title = 'Algrow 復盤｜在 Discord 關麥分享螢幕，他怎麼找到第一批用戶？';
+const description = 'Sam Adeniyi 如何從 Discord 找到第一批用戶。整理無聲示範、候補名單，以及能直接套用的社群獲客腳本。';
+const canonical = new URL('/algrow/', Astro.site ?? 'https://kkleon.com');
+const portrait = '/algrow/sam-adeniyi.webp';
+const steps = [
+  ['找得到使用者的地方', '挑一個大家在聊同一種工作的 Discord 社群，找出這週重複出現的問題。'],
+  ['問清楚他卡在哪裡', '記下對方原來怎麼做、最常在哪一步花時間。先挑一件工具現在就能解決的小事。'],
+  ['分享一次真實操作', '在適合的語音房，關麥分享螢幕。用一組真實輸入跑到結果，有人追問時，再說明你在做什麼。'],
+  ['把興趣接到候補名單', '想試的人可以留下聯絡方式。上線時通知，並回頭問他有沒有真的完成那一步。'],
+  ['讓早期用戶自己示範', '把免費試用給曾協助驗證的人。記下哪些示範帶來主動追問和試用，再選下一個要改的功能。'],
+];
+const template = '今天示範：用［工具］解決［具體問題］。\n輸入：我正在用的［公開範例］。\n結果：原本要［舊步驟］，現在只要［新步驟］，最後拿到［可見結果］。\n有人問時：我正在測這個工具。你也碰過這一步嗎？想試的話，這裡可以登記［候補連結］。';
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={new URL(portrait, canonical).href} />
+  </head>
+  <body>
+    <main>
+      <header><a href="/">Kai Liu</a><span>獨立創作者的那些事</span></header>
+      <article>
+        <div class="hero">
+          <div>
+            <h1>在 Discord 關麥分享螢幕，他怎麼找到第一批用戶？</h1>
+            <p>沒有程式背景的 Sam Adeniyi 花約一週做出 Algrow 初版。他到創作者常去的 Discord 語音房，用自己的工具找頻道。群友主動追問後，他才把有興趣的人接到候補名單。</p>
+            <a class="primary" href="#demo-template">看無聲示範腳本</a>
+          </div>
+          <figure>
+            <img src={portrait} width="960" height="540" alt="Algrow 創辦人 Sam Adeniyi 在 Starter Story 訪談中" />
+            <figcaption>Sam Adeniyi，Algrow 創辦人。畫面取自 Starter Story 訪談。</figcaption>
+          </figure>
+        </div>
+        <dl class="metrics">
+          <div><dt>Discord 第一批用戶</dt><dd>400 名</dd></div>
+          <div><dt>約半年累積用戶</dt><dd>超過 1 萬名</dd></div>
+          <div><dt>受訪時近四週營收</dt><dd>逾 1 萬英鎊</dd></div>
+        </dl>
+        <section aria-labelledby="how">
+          <h2 id="how">從語音房到候補名單</h2>
+          <p>Sam 在群裡發現，創作者反覆問怎麼找到值得研究的 Shorts 題材。他直接示範 Algrow 怎麼找頻道。大約一週後，站主也看到了，自己做了一支長影片介紹這個工具。Sam 接著用候補名單通知有興趣的人。</p>
+          <ol>
+            {steps.map(([label, body]) => <li><strong>{label}</strong><p>{body}</p></li>)}
+          </ol>
+        </section>
+        <section aria-labelledby="demo-template">
+          <h2 id="demo-template">無聲示範腳本</h2>
+          <p>先把四行填完，再用一次操作把問題和結果放進同一段畫面。</p>
+          <label for="script">可複製的範本</label>
+          <textarea id="script" readonly rows="6">{template}</textarea>
+          <div class="copy"><button type="button" id="copy">複製範本</button><span id="status" role="status"></span></div>
+        </section>
+        <footer>
+          <h2>資料來源</h2>
+          <p>營收與用戶數為創辦人受訪時自述。他在影片中展示 Stripe 近四週營收逾 1 萬英鎊，當時換算約 1.3 至 1.4 萬美元。</p>
+          <ul>
+            <li><a href="https://www.youtube.com/watch?v=9r0qPeSJGog&amp;t=362s">Starter Story 訪談中的 Discord 示範段落</a></li>
+            <li><a href="https://www.starterstory.com/sam">完整訪談逐字稿</a></li>
+          </ul>
+        </footer>
+      </article>
+    </main>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#copy');
+      const field = document.querySelector<HTMLTextAreaElement>('#script');
+      const status = document.querySelector<HTMLElement>('#status');
+      if (button && field && status) {
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(field.value);
+            status.textContent = '已複製範本。';
+          } catch {
+            field.focus();
+            field.select();
+            status.textContent = '已選取範本，請使用裝置的複製功能。';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html) { color-scheme: dark; background: #111715; scroll-behavior: smooth; }
+  :global(body) { color: #f1f4ea; font-family: system-ui, 'Noto Sans TC', sans-serif; margin: 0; line-height: 1.75; }
+  main { width: min(68rem, calc(100% - 2rem)); margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; border-bottom: 1px solid #34423a; padding: 1.1rem 0; }
+  header a { font-weight: 750; color: #f1f4ea; text-decoration: none; }
+  header span, figcaption, footer p, #status { color: #b5c4ba; }
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; margin: 3.5rem 0 2.5rem; }
+  h1 { font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1.16; margin: 0 0 1rem; text-wrap: balance; }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); line-height: 1.24; margin: 0 0 1rem; }
+  p { margin: 0 0 1rem; }
+  a { color: #dafa81; text-underline-offset: .18em; }
+  figure { margin: 0; }
+  img { max-width: 100%; height: auto; width: 100%; border: 1px solid #33483c; border-radius: 12px; display: block; }
+  figcaption { font-size: .83rem; margin-top: .4rem; }
+  .primary, button { display: inline-block; color: #102019; background: #dafa81; padding: .58rem 1rem; border-radius: .45rem; border: 0; font: inherit; font-weight: 730; text-decoration: none; cursor: pointer; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: 0 0 3rem; }
+  .metrics div { padding: .85rem 1rem; border: 1px solid #34423a; border-radius: 8px; background: #161f1a; }
+  .metrics dt { font-size: .88rem; color: #b5c4ba; }
+  .metrics dd { color: #dafa81; font-size: clamp(1.05rem, 3vw, 1.6rem); font-weight: 720; margin: 0; }
+  section, footer { max-width: 45rem; margin: 0 auto; padding: 1.75rem 0; border-top: 1px solid #34423a; scroll-margin: 1rem; }
+  ol, ul { padding-left: 1.4rem; }
+  li::marker { color: #dafa81; }
+  li p { margin: .18rem 0 .85rem; }
+  label { display: block; color: #b5c4ba; font-size: .88rem; }
+  textarea { box-sizing: border-box; margin: .4rem 0 .6rem; width: 100%; font: inherit; color: inherit; background: #161f1a; border: 1px solid #526456; border-radius: .45rem; padding: .85rem; resize: vertical; }
+  .copy { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+  :focus-visible { outline: 2px solid #f1f4ea; outline-offset: 4px; }
+  footer { padding-bottom: 3rem; }
+  @media (max-width: 680px) {
+    .hero { grid-template-columns: 1fr; margin-top: 2rem; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metrics div:last-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(html) { scroll-behavior: auto; } }
+</style>
