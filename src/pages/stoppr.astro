@@ -1,0 +1,87 @@
+---
+const title = 'STOPPR 復盤｜從找對網紅到付費牆';
+const canonical = new URL('/stoppr/', Astro.site ?? 'https://kkleon.com');
+const steps = [
+  ['先找有同類經驗的創作者', '列出最近替同類 App 拍過業配的創作者。看受眾所在國家、影片留言和過去的產品示範，再挑第一批合作人選。David 使用 Topyappers 找名單，搭配 Lindy.ai 做合作開發。'],
+  ['在一個市場測，再放大有效影片', 'David 早期先找法國的創作者。他在 Starter Story 訪談中表示首月營收約 5,000 美元。他也分享了 TikTok Spark Ads 的用法：把已經有自然觸及的創作者影片用於投放。'],
+  ['把付費牆觸達和轉換分開', 'David 在另一場訪談描述的版本約有 45 個引導畫面。他估計約 75% 的人看到付費牆，實際轉換約 4%。紀錄下載、看到付費牆、開始試用與實收，逐一檢查流失在哪一步。'],
+];
+const template = '市場／語言：［ ］\n目標受眾與痛點：［ ］\n創作者／過往同類合作：［ ］\n專用連結／合作費：［ ］\n觸及、下載、付費牆觸達、試用、付費：［ ］\n首月實收、投放成本、平台費與其他費用：［ ］\n下次要放大或重測的原因：［ ］';
+---
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="STOPPR 如何測法國市場、找對創作者，並用引導流程把下載接到付費。附一份可直接套用的獲客測試表。" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical.href} />
+  </head>
+  <body>
+    <main>
+      <header><a href="/">Kai Liu</a><span>獨立創作者的那些事</span></header>
+      <article>
+        <p class="eyebrow">STOPPR · 創業案例</p>
+        <h1>從找對網紅，到讓下載的人願意付費</h1>
+        <p>David 借鑑 Quittr 的引導方式，把首版做給想戒精製糖的族群。他在 Starter Story 訪談自述，約五個月後月營收 12,000 美元，利潤率約 35%。七成精準行銷、三成引導流程，是我的案例拆解。</p>
+        <a href="#worksheet">看獲客測試表 ↓</a>
+        <h2>三個步驟</h2>
+        <ol>{steps.map(([label, body]) => <li><strong>{label}</strong><p>{body}</p></li>)}</ol>
+        <section id="worksheet">
+          <h2>獲客測試表</h2>
+          <p>每位創作者填一份，合作後用同一個觀察期間比對成效。</p>
+          <label for="worksheet-text">可複製的欄位</label>
+          <textarea id="worksheet-text" rows="7" readonly>{template}</textarea>
+          <button id="copy-worksheet" type="button">複製測試表</button>
+          <span id="copy-status" role="status"></span>
+          <h3>合作邀請範例</h3>
+          <p>你好，我看過你分享［同類產品］的影片，尤其喜歡你示範［場景］的方式。我做了一個幫［受眾］解決［問題］的工具。你願意先試用，看看是否適合你的觀眾嗎？如果有興趣，我可以把試用方式和合作條件寄給你。</p>
+        </section>
+        <footer>
+          <h2>資料來源</h2>
+          <ul>
+            <li><a href="https://www.starterstory.com/stories/i-found-a-successful-app-made-it-1-different-and-now-make-12k-month-stoppr">Starter Story 訪談與逐字稿</a></li>
+            <li><a href="https://www.youtube.com/watch?v=5w50ZkyJDOU&amp;t=734s">David 談引導頁與付費牆觸達率</a></li>
+            <li><a href="https://www.youtube.com/watch?v=5w50ZkyJDOU&amp;t=1088s">David 區分付費牆觸達與實際轉換</a></li>
+          </ul>
+        </footer>
+      </article>
+    </main>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('#copy-worksheet');
+      const sheet = document.querySelector<HTMLTextAreaElement>('#worksheet-text');
+      const status = document.querySelector<HTMLElement>('#copy-status');
+      if (button && sheet && status) {
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(sheet.value);
+            status.textContent = '已複製測試表。';
+          } catch {
+            sheet.focus();
+            sheet.select();
+            status.textContent = '已選取文字，可以使用裝置的複製功能。';
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(html) { color-scheme: dark; background: #111715; scroll-behavior: smooth; }
+  :global(body) { margin: 0; color: #f1f4ea; font: 1.06rem/1.75 system-ui, 'Noto Sans TC', sans-serif; }
+  main { width: min(49rem, calc(100% - 2rem)); margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: 1rem 0; border-bottom: 1px solid #34423a; }
+  article { padding: clamp(2rem, 6vw, 4rem) 0; }
+  .eyebrow, a { color: #dafa81; text-underline-offset: .18em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.17; text-wrap: balance; margin: .5rem 0 1rem; }
+  h2 { margin: 2.5rem 0 .5rem; line-height: 1.25; }
+  li + li { margin-top: .8rem; }
+  li p { margin: .3rem 0; }
+  section { border: 1px solid #34483d; background: #17221d; border-radius: 12px; margin-top: 2.6rem; padding: clamp(1rem, 4vw, 1.8rem); }
+  section h2 { margin-top: 0; }
+  textarea { box-sizing: border-box; display: block; width: 100%; margin: .4rem 0 1rem; padding: .8rem; border: 1px solid #596e60; border-radius: 6px; background: #101713; color: inherit; font: inherit; resize: vertical; }
+  button { padding: .45rem .8rem; border: 0; border-radius: 5px; color: #17221d; background: #dafa81; font: inherit; font-weight: 700; cursor: pointer; }
+  #copy-status { margin-left: .6rem; }
+  footer { color: #c3cfc6; }
+</style>
