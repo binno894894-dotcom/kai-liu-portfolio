@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>營收檢查表｜獨立創作者的那些事</title>
+<link rel="canonical" href="https://kkleon.com/marc-lou/">
+<style>
+  :root { color-scheme: dark; font-family: system-ui, "Noto Sans TC", sans-serif; background: #111916; color: #f6f4e8; }
+  body { margin: 0; }
+  main { width: min(42rem, calc(100% - 3rem)); margin: 4rem auto; }
+  header p, small { color: #c3d2c9; }
+  h1 { font-size: clamp(2.35rem, 8vw, 4.3rem); line-height: 1.13; margin: .35em 0; }
+  h2 { font-size: 1.3rem; margin: 2rem 0 1rem; }
+  p, li { line-height: 1.65; }
+  ul { padding-left: 1.4rem; }
+  label { display: grid; grid-template-columns: 1fr minmax(7.5rem, 11rem); align-items: center; gap: 1rem; margin: .8rem 0; }
+  input { min-width: 0; width: 100%; box-sizing: border-box; padding: .65rem; font: inherit; border-radius: .35rem; border: 1px solid #788b80; background: #212d26; color: #fff; }
+  input:focus-visible { outline: 2px solid #dcfa92; outline-offset: 3px; }
+  output { color: #e3fa9f; }
+  .summary { margin-top: 1.2rem; border-top: 1px solid #49665a; padding-top: 1rem; }
+  a { color: #cfe2a3; font-weight: 600; }
+  @media (max-width: 400px) { main { margin: 2rem auto; width: calc(100% - 2rem); } label { grid-template-columns: 1fr; gap: .3rem; } }
+  @media print { :root, input { color-scheme: light; background: #fff; color: #151f19; } header p, small, output, a { color: #244a32; } }
+</style>
+<main>
+  <header>
+    <p>獨立創作者的那些事</p>
+    <h1>營收檢查表</h1>
+    <p>Marc Lou 的爆款樣板 ShipFast 在 2026 年 10 月收了 1,694 美元，11 月降到 548 美元。他所有產品 11 月合計仍收了 105,143 美元。用這張表分清自己的每月進帳。</p>
+    <p><a href="https://marclou.com/tweets/i-made-107-142-in-october-2026">10 月帳本</a> · <a href="https://marclou.com/tweets/i-made-105-143-in-november-2026">11 月帳本</a></p>
+  </header>
+  <section>
+    <h2>把一個月的營收填進來</h2>
+    <p>所有欄位用同一貨幣與期間。選定是否扣掉退款，四欄沿用同一個口徑，每筆進帳只填一欄。</p>
+    <form id="ledger">
+      <label>買斷、單次服務或單次訂單 <input id="single" name="single" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+      <label>新訂閱客戶的首期付款 <input id="new" name="new" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+      <label>既有訂閱客戶的續約 <input id="renewal" name="renewal" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+      <label>其他營收，例如交易費或活動 <input id="other" name="other" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+    </form>
+    <div class="summary" aria-live="polite">
+      <p>本月合計 <strong><output id="total" for="single new renewal other">0</output></strong></p>
+      <p>既有客戶續約占比 <strong><output id="share" for="single new renewal other">—</output></strong></p>
+      <small>占比用本月收到的續約金額除以本月合計。年繳、下月到期分布和取消訂閱另外記錄。</small>
+    </div>
+  </section>
+  <section>
+    <h2>下次定價前先回答</h2>
+    <ul>
+      <li>未來 30 天有哪些舊客戶會續約？把可預期金額列出來，先扣掉你已知道的取消。</li>
+      <li>你的產品持續替客戶完成哪一件事？問三位付費用戶，下個月還會在哪個情境打開它。</li>
+      <li>如果打算測試訂閱，先用一個功能、一批用戶、兩個帳期，分開記首期付款與實際續約。</li>
+    </ul>
+  </section>
+</main>
+<script>
+  const ledger = document.querySelector('#ledger');
+  const formatter = new Intl.NumberFormat('zh-Hant-TW', { maximumFractionDigits: 2 });
+  function recalculate() {
+    const read = field => Math.max(0, ledger.elements.namedItem(field).valueAsNumber || 0);
+    const renewal = read('renewal');
+    const sum = read('single') + read('new') + renewal + read('other');
+    document.querySelector('#total').value = formatter.format(sum);
+    document.querySelector('#share').value = sum ? `${formatter.format(renewal / sum * 100)}%` : '—';
+  }
+  ledger.addEventListener('input', recalculate);
+  ledger.addEventListener('submit', event => event.preventDefault());
+</script>
+</html>
