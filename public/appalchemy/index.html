@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reddit 發文檢查表｜獨立創作者的那些事</title>
+  <link rel="canonical" href="https://kkleon.com/appalchemy/">
+  <style>
+    :root { color-scheme: dark; background: #111916; color: #f6f4e8; font: 18px/1.65 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 42rem; margin: auto; padding: 3rem 1.25rem; }
+    h1 { font-size: clamp(2.1rem, 7vw, 3.7rem); line-height: 1.12; margin: .3em 0; }
+    h2 { margin-top: 2rem; font-size: 1.4rem; }
+    a, header > p:first-child { color: #deff87; }
+    li { margin-block: .5rem; }
+    textarea, button { color: inherit; background: #24332a; border: 1px solid #81968b; border-radius: .3rem; padding: .55rem; font: inherit; }
+    textarea { width: 100%; box-sizing: border-box; }
+    button { cursor: pointer; }
+    :is(input,textarea,button):focus-visible { outline: 2px solid #deff87; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <header><p>獨立創作者的那些事 · AppAlchemy</p><h1>Reddit 發文檢查表</h1>
+    <p>要測的是讀者願不願意採取下一步。先挑一個已經在討論你要解的問題的社群，用一篇真實案例驗證。</p></header>
+  <section><h2>發文前勾三件事</h2>
+    <ul><li><label><input type="checkbox"> 已看過版規，確認是否可分享產品、連結與利益關係。</label></li>
+      <li><label><input type="checkbox"> 讀者光看文章就能學到一個具體做法。</label></li>
+      <li><label><input type="checkbox"> 能把留言、造訪與實際付費分開記。</label></li></ul></section>
+  <section><h2>案例大綱</h2><label for="plan">填好後複製到自己要發文的地方。</label>
+    <textarea id="plan" rows="9">目標社群／讀者正在問的問題：
+標題｜誰遇到什麼問題，結果如何？
+背景｜先前怎麼做，最大的限制在哪？
+做法｜改了哪一個步驟，有什麼證據？
+結果｜數字的期間、口徑與來源：
+補充｜如果版規允許，再附工具並揭露關係。
+發文後｜有效留言／造訪／註冊／付費：</textarea>
+    <button id="copy" type="button">複製大綱</button> <span id="status" role="status"></span>
+  </section>
+  <footer><p><a href="https://www.youtube.com/watch?v=BaWUPamqWlA">Diego 的 Starter Story 原訪談</a></p></footer>
+</main>
+<script>
+  const plan = document.getElementById('plan');
+  const status = document.getElementById('status');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(plan.value); status.textContent = '已複製'; }
+    catch { plan.select(); status.textContent = '已選取，請手動複製。'; }
+  });
+</script>
+</body>
+</html>
