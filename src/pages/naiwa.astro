@@ -1,0 +1,511 @@
+---
+import '../styles/global.css';
+
+const FORM_ACTION =
+  'https://docs.google.com/forms/d/e/1FAIpQLSfsNRLCUFH41y12Z8iGB0DEpCF52Ah_YNHFCmQmeYbjk8Hpjg/formResponse';
+
+const ENTRY_CONTACT = 'entry.908118079';
+const ENTRY_BUNDLE = 'entry.1053156365';
+const ENTRY_SIZE = 'entry.1703804082';
+const ENTRY_NOTE = 'entry.1508608290';
+
+const gallery = [
+  { src: '/naiwa/mahjong.jpg', alt: '台灣客廳穿著奶蛙保暖睡衣打麻將', tag: '過年打麻將' },
+  { src: '/naiwa/bathroom.jpg', alt: '冬天洗完澡穿著奶蛙睡衣走出浴室', tag: '洗完澡防寒' },
+  { src: '/naiwa/group.jpg', alt: '三人並排展示奶蛙睡衣與可掀式頭套設計', tag: '頭套可後掀' },
+  { src: '/naiwa/laugh.jpg', alt: '奶蛙捧腹大笑招牌姿勢實穿照', tag: '全身厚絨毛' },
+];
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>奶蛙研究所｜冬季保暖全包臉睡衣・首批開賣搶先登記</title>
+    <meta
+      name="description"
+      content="外表抽象，裡面超暖！洗完澡、打麻將、追劇必備台灣冬天神衣。免先付款，立即搶先登記首批開賣優先通知，情侶／室友 2 件免運。"
+    />
+    <meta property="og:title" content="奶蛙研究所｜冬季保暖全包臉睡衣・搶先登記" />
+    <meta
+      property="og:description"
+      content="外表抽象，裡面超暖 🥶💛 免先付款，登記首批開賣通知（情侶／室友 2 件免運）"
+    />
+    <meta property="og:image" content="https://kkleon.com/naiwa/avatar.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/naiwa/avatar.jpg" />
+  </head>
+  <body class="min-h-screen bg-[#FFFDF5] text-zinc-900 antialiased selection:bg-amber-300 selection:text-zinc-950">
+    <main class="mx-auto max-w-lg px-4 pt-6 pb-16 sm:px-6 sm:pt-10">
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center">
+        <div class="relative mb-3">
+          <img
+            src="/naiwa/avatar.jpg"
+            alt="奶蛙研究所品牌頭像"
+            width="96"
+            height="96"
+            class="h-24 w-24 rounded-full border-4 border-amber-300 object-cover shadow-md"
+          />
+          <span
+            class="absolute -right-1 -bottom-1 rounded-full bg-zinc-900 px-2.5 py-0.5 text-xs font-bold text-amber-300 shadow"
+          >
+            冬季限定
+          </span>
+        </div>
+
+        <p class="text-sm font-bold tracking-wider text-amber-700">奶蛙研究所 ・ @naofr_og</p>
+        <h1 class="mt-1 text-2xl font-black tracking-tight text-zinc-950 sm:text-3xl">
+          外表抽象，裡面超暖 🥶💛
+        </h1>
+        <p class="mt-2 max-w-sm text-base leading-relaxed text-zinc-600">
+          加厚法蘭絨全包臉設計（頭套可隨時後掀露臉不悶熱），寒流洗完澡、追劇耍廢、過年打麻將直接無敵。
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-zinc-700">
+          <span class="rounded-full bg-amber-100 px-3 py-1.5 text-amber-900">✓ 登記免先付款</span>
+          <span class="rounded-full bg-emerald-100 px-3 py-1.5 text-emerald-900">✓ 支援台灣超商取貨付款</span>
+          <span class="rounded-full bg-sky-100 px-3 py-1.5 text-sky-900">✓ 首批開賣優先保留</span>
+        </div>
+      </header>
+
+      <!-- Real-life Gallery -->
+      <section aria-label="實穿情境預覽" class="mt-6">
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+          {
+            gallery.map((item) => (
+              <figure class="relative overflow-hidden rounded-2xl border border-amber-200/80 bg-white shadow-sm">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  class="aspect-[4/5] w-full object-cover"
+                />
+                <figcaption class="absolute bottom-2 left-2 rounded-full bg-zinc-950/75 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                  {item.tag}
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Waitlist Registration Card -->
+      <section
+        id="waitlist"
+        aria-labelledby="waitlist-heading"
+        class="mt-7 rounded-3xl border-2 border-amber-300 bg-white p-5 shadow-lg shadow-amber-900/5 sm:p-6"
+      >
+        <div class="mb-5 text-center">
+          <span class="inline-block rounded-full bg-red-50 px-3 py-1 text-xs font-extrabold text-red-600">
+            🔥 首批開賣意願登記中
+          </span>
+          <h2 id="waitlist-heading" class="mt-2 text-xl font-black text-zinc-950">
+            填寫 10 秒登記・開賣第一時間通知你
+          </h2>
+          <p class="mt-1 text-sm text-zinc-600">
+            不收任何訂金！我們統計完首批數量後，會直接發送超商取貨付款賣場給你。
+          </p>
+        </div>
+
+        <!-- Live region for accessible validation & submission announcements -->
+        <div id="form-announcer" aria-live="polite" class="visually-hidden"></div>
+
+        <!-- Success Panel (hidden until submitted) -->
+        <div
+          id="success-panel"
+          hidden
+          role="status"
+          tabindex="-1"
+          class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/80 p-5 text-center focus:outline-none"
+        >
+          <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-2xl text-white shadow">
+            ✓
+          </div>
+          <h3 class="mt-3 text-xl font-black text-emerald-950">登記成功！已為你保留名額 💛</h3>
+          <p class="mt-2 text-sm leading-relaxed text-emerald-900">
+            你選擇的方案：<strong id="summary-bundle" class="font-extrabold"></strong>
+          </p>
+          <p class="mt-1 text-sm leading-relaxed text-emerald-800">
+            首批一開賣我們會立刻透過 <strong id="summary-contact" class="font-extrabold"></strong> 通知你下單（支援 7-11 超商取貨付款）。
+          </p>
+          <div class="mt-5 flex flex-col gap-2.5">
+            <a
+              href="https://www.instagram.com/naofr_og/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl bg-zinc-900 px-5 py-3 text-base font-bold text-amber-300 transition hover:bg-zinc-800"
+            >
+              回到 @naofr_og 看更多奶蛙影片 →
+            </a>
+            <button
+              type="button"
+              id="register-another-btn"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-sm font-bold text-emerald-900 transition hover:bg-emerald-100/60"
+            >
+              幫朋友再登記一筆
+            </button>
+          </div>
+        </div>
+
+        <!-- Waitlist Form -->
+        <form
+          id="naiwa-form"
+          action={FORM_ACTION}
+          method="POST"
+          aria-labelledby="waitlist-heading"
+          class="space-y-5"
+          novalidate
+        >
+          <!-- Honeypot field for bots -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website-hp">Leave this blank</label>
+            <input type="text" id="website-hp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <!-- Q2: Bundle Radio Group (2-5 mutually exclusive options -> native radios) -->
+          <fieldset class="space-y-2.5">
+            <legend class="mb-2 block text-sm font-extrabold text-zinc-900">
+              1. 預計想買哪個組合？<span class="text-red-600" aria-hidden="true"> *</span>
+            </legend>
+
+            <label
+              for="bundle-2"
+              class="bundle-option relative flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border-2 border-amber-400 bg-amber-50/70 p-3.5 transition hover:border-amber-500"
+            >
+              <input
+                type="radio"
+                id="bundle-2"
+                name={ENTRY_BUNDLE}
+                value="情侶／室友 2 件免運組 NT$899（含黑手套）"
+                checked
+                required
+                class="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+              />
+              <span class="flex-1">
+                <span class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-zinc-950">情侶／室友 2 件免運組</span>
+                  <span class="rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-black text-zinc-950">
+                    最多人選 🔥
+                  </span>
+                </span>
+                <span class="mt-0.5 block text-sm text-zinc-700">
+                  <strong class="text-base font-black text-red-600">NT$899</strong>
+                  <span class="ml-1 text-xs text-zinc-500">（平均 $449/件・免運＋附黑手套）</span>
+                </span>
+              </span>
+            </label>
+
+            <label
+              for="bundle-1"
+              class="bundle-option flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border-2 border-zinc-200 bg-white p-3.5 transition hover:border-amber-400"
+            >
+              <input
+                type="radio"
+                id="bundle-1"
+                name={ENTRY_BUNDLE}
+                value="單件體驗組 NT$499（含黑手套）"
+                required
+                class="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+              />
+              <span class="flex-1">
+                <span class="block font-extrabold text-zinc-950">單件體驗組</span>
+                <span class="mt-0.5 block text-sm text-zinc-700">
+                  <strong class="text-base font-black text-zinc-900">NT$499</strong>
+                  <span class="ml-1 text-xs text-zinc-500">（含厚絨連身睡衣＋黑手套）</span>
+                </span>
+              </span>
+            </label>
+
+            <label
+              for="bundle-4"
+              class="bundle-option flex min-h-12 cursor-pointer items-start gap-3 rounded-2xl border-2 border-zinc-200 bg-white p-3.5 transition hover:border-amber-400"
+            >
+              <input
+                type="radio"
+                id="bundle-4"
+                name={ENTRY_BUNDLE}
+                value="過年麻將／宿舍 4 件團購組 NT$1,599（免運含黑手套）"
+                required
+                class="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+              />
+              <span class="flex-1">
+                <span class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-zinc-950">過年麻將／宿舍 4 件團購組</span>
+                  <span class="rounded-full bg-zinc-900 px-2 py-0.5 text-[11px] font-bold text-amber-300">
+                    最划算 🀄
+                  </span>
+                </span>
+                <span class="mt-0.5 block text-sm text-zinc-700">
+                  <strong class="text-base font-black text-red-600">NT$1,599</strong>
+                  <span class="ml-1 text-xs text-zinc-500">（平均 $399/件・免運＋附黑手套）</span>
+                </span>
+              </span>
+            </label>
+          </fieldset>
+
+          <!-- Q1: IG Handle or Email (Required) -->
+          <div class="field-group">
+            <label for="contact-input" class="block text-sm font-extrabold text-zinc-900">
+              2. 你的 IG 帳號或 Email（開賣通知用）<span class="text-red-600" aria-hidden="true"> *</span>
+            </label>
+            <span id="contact-hint" class="mt-0.5 block text-xs text-zinc-500">
+              範例：@your_ig 或 you@gmail.com（開賣時只發一次通知，絕不亂寄廣告）
+            </span>
+            <input
+              type="text"
+              id="contact-input"
+              name={ENTRY_CONTACT}
+              required
+              minlength="2"
+              maxlength="120"
+              autocomplete="username"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              placeholder="@你的IG帳號 或 Email"
+              aria-describedby="contact-hint"
+              aria-invalid="false"
+              data-error="contact-error"
+              class="naiwa-input mt-2 w-full rounded-xl border-2 border-zinc-300 bg-white px-3.5 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-amber-500 focus:outline-none"
+            />
+            <div id="contact-error" class="error-msg mt-1.5 text-sm font-semibold text-red-600">
+              <span role="img" aria-label="錯誤">❌</span> 請填寫你的 IG 帳號或 Email，我們開賣才能通知你喔！
+            </div>
+          </div>
+
+          <!-- Q3: Height / Size (Optional) -->
+          <div class="field-group">
+            <label for="size-input" class="block text-sm font-extrabold text-zinc-900">
+              3. 身高／體重或尺碼需求 <span class="text-xs font-normal text-zinc-500">（選填）</span>
+            </label>
+            <span id="size-hint" class="mt-0.5 block text-xs text-zinc-500">
+              範例：172/65、或女生 160 + 男生 178（方便我們備足對應尺碼）
+            </span>
+            <input
+              type="text"
+              id="size-input"
+              name={ENTRY_SIZE}
+              maxlength="120"
+              enterkeyhint="next"
+              placeholder="例如：162/50、178/72"
+              aria-describedby="size-hint"
+              aria-invalid="false"
+              class="naiwa-input mt-2 w-full rounded-xl border-2 border-zinc-300 bg-white px-3.5 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-amber-500 focus:outline-none"
+            />
+          </div>
+
+          <!-- Q4: Extra Notes (Optional) -->
+          <div class="field-group">
+            <label for="note-input" class="block text-sm font-extrabold text-zinc-900">
+              4. 備註／想加購奶蛙毛絨拖鞋嗎？ <span class="text-xs font-normal text-zinc-500">（選填）</span>
+            </label>
+            <input
+              type="text"
+              id="note-input"
+              name={ENTRY_NOTE}
+              maxlength="200"
+              enterkeyhint="done"
+              placeholder="例如：想順便加購同款黃色拖鞋！"
+              aria-invalid="false"
+              class="naiwa-input mt-2 w-full rounded-xl border-2 border-zinc-300 bg-white px-3.5 py-3 text-base text-zinc-950 placeholder:text-zinc-400 focus:border-amber-500 focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="min-h-13 w-full cursor-pointer rounded-2xl bg-amber-400 px-6 py-3.5 text-lg font-black text-zinc-950 shadow-md shadow-amber-400/30 transition hover:bg-amber-300 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            免費搶先登記・開賣通知我 💛
+          </button>
+
+          <p class="text-center text-xs text-zinc-500">
+            登記不代表強制購買，開賣後看到實拍與售價喜歡再下單即可。
+          </p>
+        </form>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-heading" class="mt-8 space-y-3">
+        <h2 id="faq-heading" class="text-center text-base font-black text-zinc-800">常見問題</h2>
+        <div class="rounded-2xl border border-amber-200/80 bg-white p-4 text-sm">
+          <p class="font-extrabold text-zinc-950">Q：全包臉會不會很悶、看不到路？</p>
+          <p class="mt-1 leading-relaxed text-zinc-600">
+            不會！黑色眼睛區塊採用透氣網紗看得到外面，而且頭套就像帽 T 一樣可以隨時往後掀開露臉，打麻將、滑手機、吃宵夜都超方便。
+          </p>
+        </div>
+        <div class="rounded-2xl border border-amber-200/80 bg-white p-4 text-sm">
+          <p class="font-extrabold text-zinc-950">Q：怎麼付款跟取貨？</p>
+          <p class="mt-1 leading-relaxed text-zinc-600">
+            首批開賣會直接提供 <strong>7-11 賣貨便（超商取貨付款）</strong>，收到貨再付錢最安心！
+          </p>
+        </div>
+      </section>
+
+      <footer class="mt-10 text-center text-xs text-zinc-400">
+        © 2027 奶蛙研究所 ・ <a href="https://www.instagram.com/naofr_og/" class="underline hover:text-zinc-700">@naofr_og</a>
+      </footer>
+    </main>
+
+    <style>
+      .visually-hidden {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        border: 0;
+        white-space: nowrap;
+      }
+
+      .naiwa-input {
+        font-size: max(1rem, 1em);
+        min-height: 48px;
+      }
+
+      .naiwa-input:focus-visible,
+      button:focus-visible,
+      a:focus-visible,
+      input[type='radio']:focus-visible {
+        outline: 3px solid #d97706;
+        outline-offset: 2px;
+      }
+
+      .error-msg {
+        display: none;
+      }
+
+      :is(.naiwa-input:user-invalid, .naiwa-input.user-invalid-fallback) {
+        border-color: #dc2626;
+        background-color: #fef2f2;
+      }
+
+      :is(.naiwa-input:user-invalid, .naiwa-input.user-invalid-fallback) + .error-msg {
+        display: block;
+      }
+
+      .naiwa-input:user-valid {
+        border-color: #16a34a;
+      }
+
+      .bundle-option:has(input:checked) {
+        border-color: #f59e0b;
+        background-color: rgb(255 251 235 / 0.9);
+      }
+    </style>
+
+    <script define:vars={{ FORM_ACTION, ENTRY_CONTACT, ENTRY_BUNDLE, ENTRY_SIZE, ENTRY_NOTE }}>
+      const form = document.getElementById('naiwa-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const successPanel = document.getElementById('success-panel');
+      const summaryBundle = document.getElementById('summary-bundle');
+      const summaryContact = document.getElementById('summary-contact');
+      const registerAnotherBtn = document.getElementById('register-another-btn');
+      const announcer = document.getElementById('form-announcer');
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const syncFieldAria = (el, forceShow = false) => {
+        if (!el || !el.matches?.('input[required]')) return;
+        const trimmedValid = el.type === 'radio' ? el.validity.valid : el.value.trim().length >= 2;
+        if (!trimmedValid && el.type !== 'radio') {
+          el.setCustomValidity('請填寫你的 IG 帳號或 Email');
+        } else if (el.type !== 'radio') {
+          el.setCustomValidity('');
+        }
+        const invalid = forceShow ? !el.validity.valid : el.matches(':user-invalid');
+        el.classList.toggle('user-invalid-fallback', invalid);
+        el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        linkError(el, invalid);
+      };
+
+      const contactInput = document.getElementById('contact-input');
+      contactInput?.addEventListener('blur', () => {
+        if (contactInput.value.length > 0) syncFieldAria(contactInput, true);
+      });
+      contactInput?.addEventListener('input', () => {
+        contactInput.setCustomValidity('');
+        if (contactInput.getAttribute('aria-invalid') === 'true') {
+          syncFieldAria(contactInput, true);
+        }
+      });
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Check honeypot
+        const hp = document.getElementById('website-hp');
+        if (hp && hp.value) return;
+
+        syncFieldAria(contactInput, true);
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          firstInvalid?.focus();
+          if (announcer) announcer.textContent = '請填寫必填欄位：IG 帳號或 Email。';
+          return;
+        }
+
+        const fd = new FormData(form);
+        const contactVal = String(fd.get(ENTRY_CONTACT) || '').trim();
+        const bundleVal = String(fd.get(ENTRY_BUNDLE) || '').trim();
+        const sizeVal = String(fd.get(ENTRY_SIZE) || '').trim();
+        const noteVal = String(fd.get(ENTRY_NOTE) || '').trim();
+
+        const payload = new URLSearchParams();
+        payload.append(ENTRY_CONTACT, contactVal);
+        payload.append(ENTRY_BUNDLE, bundleVal);
+        if (sizeVal) payload.append(ENTRY_SIZE, sizeVal);
+        if (noteVal) payload.append(ENTRY_NOTE, noteVal);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送出登記中...';
+
+        try {
+          await fetch(FORM_ACTION, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+            body: payload.toString(),
+          });
+
+          if (summaryBundle) summaryBundle.textContent = bundleVal;
+          if (summaryContact) summaryContact.textContent = contactVal;
+          form.hidden = true;
+          successPanel.hidden = false;
+          successPanel.focus();
+          if (announcer) announcer.textContent = '登記成功！首批開賣將優先通知你。';
+        } catch {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '免費搶先登記・開賣通知我 💛';
+          if (announcer) announcer.textContent = '網路連線異常，請再試一次。';
+        }
+      });
+
+      registerAnotherBtn?.addEventListener('click', () => {
+        form.reset();
+        contactInput?.setAttribute('aria-invalid', 'false');
+        contactInput?.classList.remove('user-invalid-fallback');
+        linkError(contactInput, false);
+        submitBtn.disabled = false;
+        submitBtn.textContent = '免費搶先登記・開賣通知我 💛';
+        successPanel.hidden = true;
+        form.hidden = false;
+        contactInput?.focus();
+      });
+    </script>
+  </body>
+</html>
